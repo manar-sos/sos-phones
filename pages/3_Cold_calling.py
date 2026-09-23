@@ -10,7 +10,7 @@ cold_import.py.
 import pandas as pd
 import streamlit as st
 
-from cold_import import build_stage, run
+from contact_import import build_stage, run
 from st_db import guess, read_upload, sidebar_connection
 
 st.set_page_config(page_title="SOS Phones — Cold calling", page_icon="📞", layout="wide")
@@ -79,8 +79,8 @@ def go(commit):
     try:
         with st.spinner("Matching addresses…" if not commit else "Loading…"):
             st.session_state["calls_result"] = (
-                run(stage, conn_params=conn_params, source_label=label or "upload",
-                    commit=commit), commit)
+                run(stage, conn_params=conn_params, table="ColdCalling",
+                    source_label=label or "upload", commit=commit), commit)
     except Exception as exc:                               # noqa: BLE001
         st.session_state.pop("calls_result", None)
         st.error(f"Import failed, nothing was written: {exc}")
