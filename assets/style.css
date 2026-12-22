@@ -1,33 +1,21 @@
+/* SOS Home Offers colours, taken from the logo: navy #023a65 and near-black on
+   white. Light only, because the logo is drawn for a white background. */
 :root {
-  --bg:        #f6f7f9;
+  color-scheme: light;
+  --bg:        #f4f7fa;
   --surface:   #ffffff;
-  --surface-2: #f0f2f5;
-  --border:    #dfe3e8;
-  --text:      #16191d;
-  --muted:     #6b7280;
-  --accent:    #2563eb;
-  --accent-bg: #e8efff;
+  --surface-2: #edf2f7;
+  --border:    #d5dfe8;
+  --text:      #10161c;
+  --muted:     #55636f;
+  --accent:    #023a65;
+  --accent-bg: #e0ebf5;
   --good:      #15803d;
   --bad:       #b91c1c;
   --dead:      #6b7280;
-  --shadow:    0 1px 2px rgba(16,19,29,.06), 0 4px 12px rgba(16,19,29,.05);
+  --shadow:    0 1px 2px rgba(2,58,101,.06), 0 4px 14px rgba(2,58,101,.07);
   --radius:    10px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:        #0f1115;
-    --surface:   #171a20;
-    --surface-2: #1e222a;
-    --border:    #2a2f39;
-    --text:      #e7e9ee;
-    --muted:     #9aa2b1;
-    --accent:    #6f9bff;
-    --accent-bg: #1c2740;
-    --good:      #4ade80;
-    --bad:       #f87171;
-    --dead:      #9aa2b1;
-    --shadow:    0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35);
-  }
+  --gutter:    clamp(14px, 2vw, 36px);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -40,28 +28,29 @@ body {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 64px; }
-/* the mailing list is a table and wants the extra room */
-.wrap.wide { max-width: 1320px; }
+/* the page uses the whole window, whatever its width */
+.wrap { width: 100%; padding: 0 var(--gutter) 64px; }
 
 header.top {
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  border-bottom: 3px solid var(--accent);
+  background: #fff;
   position: sticky; top: 0; z-index: 20;
 }
 header.top .wrap {
-  padding-top: 14px; padding-bottom: 14px;
+  padding-top: 8px; padding-bottom: 8px;
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
 }
-.brand { flex: 0 0 auto; font-weight: 650; letter-spacing: -.01em; font-size: 16px; display: flex; align-items: center; gap: 8px; }
-.brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.brand { flex: 0 0 auto; display: flex; align-items: center; gap: 14px; color: var(--accent); font-weight: 700; font-size: 17px; }
+.brand:hover { text-decoration: none; }
+.brand img { display: block; height: 56px; width: auto; }
+.brand span { border-left: 1px solid var(--border); padding-left: 14px; }
 .spacer { flex: 1 1 auto; }
 
 .who { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
-.who input { width: 92px; flex: 0 0 auto; }
+.who input[type=text] { width: 92px; flex: 0 0 auto; }
 
 input, select, textarea, button { font: inherit; color: inherit; }
-input[type=text], input[type=search], input[type=tel], select, textarea {
+input[type=text], input[type=search], input[type=tel], input[type=date], select, textarea {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: 8px; padding: 8px 10px; outline: none; width: 100%;
 }
@@ -106,7 +95,7 @@ select.fieldsel:focus, select.fieldsel:focus-visible { border: 0; box-shadow: no
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); box-shadow: var(--shadow);
 }
-.results { display: flex; flex-direction: column; gap: 8px; }
+.results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 10px; }
 .result {
   display: block; padding: 13px 15px; color: inherit;
   background: var(--surface); border: 1px solid var(--border);
@@ -133,10 +122,9 @@ select.fieldsel:focus, select.fieldsel:focus-visible { border: 0; box-shadow: no
   background: #fff4f4; border: 1px solid #f3c2c2; color: #96201f;
   padding: 12px 14px; border-radius: var(--radius); margin: 16px 0; font-size: 14px;
 }
-@media (prefers-color-scheme: dark) { .err { background: #2a1618; border-color: #5a2a2c; color: #ffb4b4; } }
 .err code { background: rgba(127,127,127,.18); padding: 1px 5px; border-radius: 4px; }
 
-h1.addr { font-size: 26px; letter-spacing: -.02em; margin: 26px 0 2px; }
+h1.addr { color: var(--accent); font-size: clamp(22px, 2vw, 30px); letter-spacing: -.02em; margin: 26px 0 2px; }
 .sub { color: var(--muted); margin: 0 0 20px; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(228px, 1fr)); gap: 14px; }
@@ -189,7 +177,9 @@ dl.kv dd { margin: 0; }
   background: var(--accent); color: #fff; border: 0; border-radius: 8px;
   padding: 8px 16px; cursor: pointer; font-weight: 550;
 }
-.btn:hover { filter: brightness(1.07); }
+.btn:hover { filter: brightness(1.25); }
+.btn.ghost:hover { filter: none; background: var(--accent-bg); }
+:is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn:disabled { opacity: .5; cursor: default; }
 .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--border); }
 
@@ -217,7 +207,7 @@ dl.kv dd { margin: 0; }
   .searchrow input { font-size: 15px; }
   .searchrow .icon { padding: 0 6px 0 10px; }
   .who { font-size: 12px; }
-  .who input { width: 72px; }
+  .who input[type=text] { width: 72px; }
 }
 
 .phone-row select.typesel,
@@ -235,6 +225,7 @@ dl.kv dd { margin: 0; }
   font-size: 12px; text-transform: uppercase; letter-spacing: .07em;
   color: var(--muted); margin: 0; font-weight: 600;
 }
+.filters-head .hint { margin: 0; }
 .filters-count { font-size: 13px; color: var(--accent); font-weight: 550; }
 .filters-head .btn { padding: 6px 14px; font-size: 13px; }
 
@@ -321,7 +312,7 @@ dl.kv dd { margin: 0; }
 .content { flex: 1 1 auto; min-width: 0; }
 
 .sidebar {
-  flex: 0 0 216px; position: sticky; top: 78px;
+  flex: 0 0 216px; position: sticky; top: 76px;
   padding-top: 28px; display: flex; flex-direction: column; gap: 22px;
 }
 .navtabs { display: flex; flex-direction: column; gap: 2px; }
@@ -332,7 +323,7 @@ dl.kv dd { margin: 0; }
 }
 .navtab .lbl { white-space: nowrap; }
 .navtab:hover { background: var(--surface-2); text-decoration: none; }
-.navtab.active { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+.navtab.active { background: var(--accent); color: #fff; font-weight: 600; }
 
 .side-block {
   border-top: 1px solid var(--border); padding-top: 16px;
@@ -429,7 +420,7 @@ body.sidebar-collapsed .sidetoggle { align-self: center; }
   .mail-row .when { text-align: left; }
 }
 
-.chip.vendor { background: rgba(111,155,255,.16); border-color: transparent; color: var(--accent); }
+.chip.vendor { background: var(--accent-bg); border-color: transparent; color: var(--accent); }
 
 .phone-row .grow { flex: 1 1 auto; }
 
@@ -437,3 +428,26 @@ body.sidebar-collapsed .sidetoggle { align-self: center; }
 .chip.tel .n { color: var(--muted); font-size: 10.5px; font-weight: 600; }
 a.chip.tel { text-decoration: none; }
 a.chip.tel:hover { filter: brightness(1.15); text-decoration: none; }
+
+/* ---- small screens ---- */
+@media (max-width: 860px) {
+  .sidetoggle { display: none; }           /* the tabs are a row here, nothing to collapse */
+  .sidebar { padding-top: 12px; }
+  body.sidebar-collapsed .navtab { padding: 9px 12px; }
+  .searchrow { margin-top: 16px; }
+}
+@media (max-width: 560px) {
+  .brand img { height: 44px; }
+  .brand span { display: none; }
+  .navtabs { gap: 4px; }
+  .navtab, body.sidebar-collapsed .navtab {
+    flex: 1 1 0; min-width: 0; flex-direction: column; gap: 2px; padding: 8px 2px; font-size: 11.5px;
+  }
+  .ffield { flex: 1 1 100%; }
+  .ffield select, .ffield input { width: 100%; min-width: 0; }
+  .pager button { min-width: 40px; min-height: 40px; }
+  .removebar select.fieldsel { min-width: 0; }
+  .removebar .btn { padding: 0 14px; }
+  /* iOS zooms the page when a focused field is under 16px */
+  input[type], select, .searchrow input, .removebar input { font-size: 16px; }
+}

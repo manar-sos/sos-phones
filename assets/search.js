@@ -70,14 +70,12 @@ function applyField(f) {
 /* ----------------------------- distress chips ----------------------------- */
 async function loadDistresses() {
   // The counts are cached (computing them live is a ~6s scan), so say how old
-  // they are rather than letting them go quietly wrong.
+  // they are. The database refreshes them itself: sql/13_auto_refresh_counts.sql
   db.from("vocab_meta").select("refreshed_at").maybeSingle().then(({ data }) => {
     if (!data || !data.refreshed_at) return;
-    const age = (Date.now() - new Date(data.refreshed_at).getTime()) / 36e5;
     const when = relTime(data.refreshed_at);
     countEl.insertAdjacentHTML("afterend",
-      `<span class="hint" id="vocabAge" style="margin-left:4px">counts as of ${esc(when)}${
-        age > 24 ? " — run refresh_distress_vocab() to update" : ""}</span>`);
+      `<span class="hint" id="vocabAge" style="margin-left:4px">counts updated ${esc(when)}</span>`);
   });
 
   const { data, error } = await db.rpc("list_distresses");
@@ -116,7 +114,7 @@ function resultHtml(r) {
         ${esc(cityLine(r.property_city, r.property_state, r.property_zip))}
         &nbsp;·&nbsp; Mailing: ${esc(clean(r.mailing_address) || "—")}${
           clean(r.mailing_city) ? ", " + esc(cityLine(r.mailing_city, r.mailing_state, r.mailing_zip)) : ""}
-        ${clean(r.folio) ? `&nbsp;·&nbsp; ${esc(clean(r.folio))}` : ""}
+        ${clean(r.folio) ? `&nbsp;·&nbsp; <span style="white-space:nowrap">${esc(clean(r.folio))}</span>` : ""}
       </span>
       <span class="chips">
         ${stack ? `<span class="chip stack" title="Distress reasons on this record">${stack}</span>` : ""}
