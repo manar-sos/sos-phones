@@ -80,11 +80,11 @@ begin
     w := w || format(
       ' and exists (select 1 from public."Mailed" m'
       ' where public.folio_norm(m."FOLIO") = public.folio_norm(b."FOLIO")'
-      ' and m.mailed_on is not null%s%s)',
+      ' and m."Date" is not null%s%s)',
       case when p_mailed_from is not null
-           then format(' and m.mailed_on >= %L::date', p_mailed_from) else '' end,
+           then format(' and m."Date" >= %L::date', p_mailed_from) else '' end,
       case when p_mailed_to is not null
-           then format(' and m.mailed_on <= %L::date', p_mailed_to) else '' end);
+           then format(' and m."Date" <= %L::date', p_mailed_to) else '' end);
   end if;
 
   -- a FOLIO is a parcel number, not prose: match the normalised form

@@ -150,6 +150,11 @@ offer a range. Postgres reads `YYYY-MM-DD`, and with this database's ISO/MDY set
 A row with no vendor or distress is offered as **(none)** in the pickers rather than
 hidden.
 
+> ⚠️ **To reload `Mailed`, empty it (`truncate public."Mailed";`) rather than deleting the
+> table.** Deleting it also deletes its read policy and indexes, and the site then shows
+> no mailings at all, without an error. If the table was recreated, run
+> `sql/12_reconnect_mailed.sql` to reattach it.
+
 ## Settings — removing records from BuyBox
 
 `settings.html` has a **Remove from BuyBox** bar. Pick one field to match on — Parcel
